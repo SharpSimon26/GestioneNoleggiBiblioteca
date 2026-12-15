@@ -1,3 +1,4 @@
+using GestioneNoleggiBiblioteca.DataAccess.Configuration;
 using GestioneNoleggiBiblioteca.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// Servizi dati
+builder.Services.AddDataAccess();
 
 var app = builder.Build();
 

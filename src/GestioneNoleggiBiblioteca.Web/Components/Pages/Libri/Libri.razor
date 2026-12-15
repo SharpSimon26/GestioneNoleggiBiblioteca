@@ -1,0 +1,44 @@
+﻿@page "/libri"
+
+@using GestioneNoleggiBiblioteca.DataAccess.Dto
+@using GestioneNoleggiBiblioteca.DataAccess.Services
+@using GestioneNoleggiBiblioteca.DataAccess.Services.Interfaces
+
+@inject ILibriService libriService
+
+<PageTitle>Libri</PageTitle>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Titolo</th>
+            <th scope="col">Autore</th>
+            <th scope="col">Editore</th>
+            <th scope="col">Pubblicaz.</th>
+            <th scope="col">Genere</th>
+            <th scope="col">Copie Tot</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var libro in _libri)
+        {
+            <tr>
+                <th scope="row">@libro.Titolo</th>
+                <td>@libro.Autore</td>
+                <td>@libro.Editore</td>
+                <td>@libro.AnnoPubblicazione</td>
+                <td>@libro.Genere</td>
+                <td>@libro.CopieTotali</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<LibroDto> _libri { get; set; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _libri = await libriService.GetAllAsync();
+    }
+}

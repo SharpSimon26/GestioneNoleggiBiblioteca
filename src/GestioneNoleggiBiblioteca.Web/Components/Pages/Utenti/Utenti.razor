@@ -1,0 +1,46 @@
+﻿@page "/utenti"
+
+@using GestioneNoleggiBiblioteca.DataAccess.Dto
+@using GestioneNoleggiBiblioteca.DataAccess.Services
+@using GestioneNoleggiBiblioteca.DataAccess.Services.Interfaces
+
+@inject IUtentiService utentiService
+
+<PageTitle>Utenti</PageTitle>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Tessera</th>
+            <th scope="col">Cognome</th>
+            <th scope="col">Nome</th>
+            <th scope="col">Email.</th>
+            <th scope="col">Telefono</th>
+            <th scope="col">Iscrizione</th>
+            <th scope="col">Attivo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var utente in _utenti)
+        {
+            <tr>
+                <th scope="row">@utente.CodiceTessera</th>
+                <td>@utente.Cognome</td>
+                <td>@utente.Nome</td>
+                <td>@utente.Email</td>
+                <td>@utente.Telefono</td>
+                <td>@utente.DataIscrizione.ToString("C2")</td>
+                <td>@(utente.Attivo ? "Si" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<UtenteDto> _utenti { get; set; } = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _utenti = await utentiService.GetAllAsync();
+    }
+}
