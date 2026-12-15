@@ -1,17 +1,53 @@
 ﻿@page "/noleggio"
 
 @using GestioneNoleggiBiblioteca.DataAccess.Services.Interfaces
+@using GestioneNoleggiBiblioteca.Web.ViewModels
 
 @inject INoleggioService noleggioService
+@inject IUtentiService utentiService
 
 <PageTitle>Noleggio</PageTitle>
 
 <h1>Nuovo noleggio</h1>
 
-<form>
+<EditForm class="form" Model="Model" OnValidSubmit="OnCercaUtente" FormName="CercaUtentiForm">
 
-</form>
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label for="numeroTessera" class="form-label">Codice Tessera</label>
+        <InputText id="numeroTessera" class="form-control" @bind-Value="Model.CodiceTessera" placeholder="Es. TESS-001" />
+
+        <ValidationMessage For="@(() => Model.CodiceTessera)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <InputText id="nome" class="form-control" @bind-Value="Model.Nome" placeholder="Inserisci il nome" />
+
+        <ValidationMessage For="@(() => Model.Nome)" class="text-danger small" />
+    </div>
+
+    <div class="mb-3">
+        <label for="cognome" class="form-label">Cognome</label>
+        <InputText id="cognome" class="form-control" @bind-Value="Model.Cognome" placeholder="Inserisci il cognome" />
+
+        <ValidationMessage For="@(() => Model.Cognome)" class="text-danger small" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cerca Utente</button>
+
+</EditForm>
 
 @code {
+    private CercaUtenteFormViewModel Model { get; set; } = new();
 
+    private async Task OnCercaUtente()
+    {
+        var cercaNumeroTessera = string.IsNullOrWhiteSpace(Model.CodiceTessera) ? null : Model.CodiceTessera.Trim();
+        var cercaNome = string.IsNullOrWhiteSpace(Model.Nome) ? null : Model.Nome.Trim();
+        var cercaCognome = string.IsNullOrWhiteSpace(Model.Cognome) ? null : Model.Cognome.Trim();
+
+        var pippo = await utentiService.FindUsers(Model.CodiceTessera, Model.Nome, Model.Cognome);
+    }
 }

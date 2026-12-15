@@ -65,4 +65,34 @@ public class UtentiRepository : AbstractRepository, IUtentiRepository
 
         return row;
     }
+
+    public async Task<List<Utente>> FindUsers(string? codiceTessera, string? nome, string? cognome, CancellationToken cancellationToken = default)
+    {
+        using IDbConnection conn = await CreateConnectionAsync(cancellationToken);
+
+        const string sql = """
+            select IdUtente,
+                   CodiceTessera,
+                   Nome,
+                   Cognome,
+                   Email,
+                   Telefono,
+                   DataIscrizione,
+                   Attivo
+            from Utenti
+            where (@CodiceTessera IS NULL OR CodiceTessera LIKE @CodiceTessera)
+                  AND (@Nome IS NULL OR Nome LIKE @Nome)
+                  AND (@Cognome IS NULL OR Cognome LIKE @Cognome)
+            order by Cognome, 
+                     Nome;
+            """;
+
+        var results = await conn.QueryAsync<Utente>(
+            new CommandDefinition(
+                sql,
+                new { CodiceTessera = codiceTessera, Nome = nome, Cognome = cognome },
+                cancellationToken: cancellationToken));
+
+        return results.AsList();
+    }
 }

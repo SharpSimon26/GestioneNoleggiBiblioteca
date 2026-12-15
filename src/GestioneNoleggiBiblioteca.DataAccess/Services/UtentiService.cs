@@ -24,4 +24,10 @@ public class UtentiService : IUtentiService
         return (await _utentiRepository.GetByIdAsync(idLibro, cancellationToken))?
                                        .ToDto();
     }
+
+    public async Task<List<UtenteDto>> FindUsers(string? codiceTessera, string? nome, string? cognome, CancellationToken cancellationToken = default)
+    {
+        return (await _utentiRepository.FindUsers(codiceTessera, nome, cognome))
+                                       .ToDtoList();
+    }
 }

@@ -18,8 +18,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ILibriRepository, LibriRepository>();
         services.AddScoped<ILibriService, LibriService>();
 
+        // Utenti
         services.AddScoped<IUtentiRepository, UtentiRepository>();
         services.AddScoped<IUtentiService, UtentiService>();
+
+        // Noleggio
+        services.AddScoped<INoleggioService, NoleggioRepository>();
+        services.AddScoped<INoleggioService, NoleggioService>();
 
         return services;
     }
