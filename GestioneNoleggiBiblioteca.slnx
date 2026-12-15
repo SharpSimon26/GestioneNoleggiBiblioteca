@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GestioneNoleggiBiblioteca.DataAccess/GestioneNoleggiBiblioteca.DataAccess.csproj" />
+  <Project Path="src/GestioneNoleggiBiblioteca.Web/GestioneNoleggiBiblioteca.Web.csproj" Id="2ec2be94-65dc-4970-a7d8-e16e71ca6dd7" />
+</Solution>
