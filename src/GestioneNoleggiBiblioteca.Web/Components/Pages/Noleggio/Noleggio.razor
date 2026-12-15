@@ -10,7 +10,7 @@
 
 <h1>Nuovo noleggio</h1>
 
-<EditForm class="form" Model="Model" OnValidSubmit="OnCercaUtente" FormName="CercaUtentiForm">
+<EditForm class="form" Model="Model" OnValidSubmit="() => OnCercaUtente()" FormName="CercaUtentiForm">
 
     <DataAnnotationsValidator />
 
@@ -48,6 +48,6 @@
         var cercaNome = string.IsNullOrWhiteSpace(Model.Nome) ? null : Model.Nome.Trim();
         var cercaCognome = string.IsNullOrWhiteSpace(Model.Cognome) ? null : Model.Cognome.Trim();
 
-        var pippo = await utentiService.FindUsers(Model.CodiceTessera, Model.Nome, Model.Cognome);
+        var pippo = await utentiService.FindUsers(cercaNumeroTessera, cercaNome, cercaCognome);
     }
 }

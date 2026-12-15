@@ -80,9 +80,9 @@ public class UtentiRepository : AbstractRepository, IUtentiRepository
                    DataIscrizione,
                    Attivo
             from Utenti
-            where (@CodiceTessera IS NULL OR CodiceTessera LIKE @CodiceTessera)
-                  AND (@Nome IS NULL OR Nome LIKE @Nome)
-                  AND (@Cognome IS NULL OR Cognome LIKE @Cognome)
+            where (@CodiceTessera IS NULL OR CodiceTessera LIKE '%' + @CodiceTessera + '%')
+                   AND (@Nome IS NULL OR Nome LIKE '%' + @Nome + '%')
+                   AND (@Cognome IS NULL OR Cognome LIKE '%' + @Cognome + '%')
             order by Cognome, 
                      Nome;
             """;
